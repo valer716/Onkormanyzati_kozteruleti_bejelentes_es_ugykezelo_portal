@@ -20,6 +20,11 @@ A feladat "Riportok és bővítések" részéhez kapcsolódó ötletek, amelyek 
 - Az érkezett bejelentések száma időszak szerint (7 nap, 30 nap, év), az időszak váltható.
 - A legfrissebb bejelentések listája a vezetői oldalon.
 
+## Megjelenés és helyadatok
+
+- Az oldal ellenőrzése telefonos (375 px) és tabletes (768 px) méretben, a hibák javítása.
+- Ha egy ügyhöz nincs pontos koordináta, az ügyintéző városnevet adhatna meg, és az ügy a város közepére kerülne a térképen. Ma a beküldés csak koordinátával fogadható el, ezért ez most nem fordulhat elő.
+
 ## Ismert korlátok
 
 - A követőkód 6 számjegyű véletlen szám, hogy megjegyezhető legyen. Aki ismeri, látja az ügy állapotát és határidejét, ezért találgatható. Éles rendszerben hosszabb vagy lejáró kód, illetve a próbálkozások korlátozása kellene.
