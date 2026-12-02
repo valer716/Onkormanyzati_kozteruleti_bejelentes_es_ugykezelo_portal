@@ -5,6 +5,7 @@ $cim = 'http://localhost:5131'
 $adatbazisPeldany = 'mssqllocaldb'
 $localDbIndultMiattam = $false
 $szerver = $null
+$kezelhetoBillentyuzet = -not [Console]::IsInputRedirected
 
 function Lepes($szam, $szoveg) {
     Write-Host ''
@@ -79,7 +80,10 @@ try {
     }
 
     Write-Host ''
-    $valasz = Read-Host '      Adatbazis nullazasa? Minden adat torlodik, a mintaadat ujra betoltodik. (i = igen, Enter = nem)'
+    $valasz = ''
+    if ($kezelhetoBillentyuzet) {
+        $valasz = "$(Read-Host '      Adatbazis nullazasa? Minden adat torlodik, a mintaadat ujra betoltodik. (i = igen, Enter = nem)')"
+    }
     if ($valasz.Trim().ToLower() -eq 'i') {
         AdatbazisTorlese 'OnkormanyzatiPortal'
         Kesz 'Az adatbazis torolve, az indulaskor ujra letrejon.'
@@ -140,9 +144,11 @@ try {
     Write-Host ''
     Write-Host 'Kesz. A leallitashoz nyomd meg a  q  billentyut vagy a  Ctrl+C  kombinaciot.' -ForegroundColor White
 
-    [Console]::TreatControlCAsInput = $true
+    if ($kezelhetoBillentyuzet) {
+        [Console]::TreatControlCAsInput = $true
+    }
     while (-not $szerver.HasExited) {
-        if ([Console]::KeyAvailable) {
+        if ($kezelhetoBillentyuzet -and [Console]::KeyAvailable) {
             $billentyu = [Console]::ReadKey($true)
             $ctrlC = ($billentyu.Key -eq 'C') -and (($billentyu.Modifiers -band [ConsoleModifiers]::Control) -ne 0)
             if ($billentyu.Key -eq 'Q' -or $ctrlC) {
@@ -161,9 +167,13 @@ catch {
     Write-Host "HIBA: $($_.Exception.Message)" -ForegroundColor Red
 }
 finally {
-    [Console]::TreatControlCAsInput = $false
+    if ($kezelhetoBillentyuzet) {
+        [Console]::TreatControlCAsInput = $false
+    }
     Leallitas
 }
 
-Write-Host ''
-Read-Host 'Nyomj Entert a kilepeshez' | Out-Null
+if ($kezelhetoBillentyuzet) {
+    Write-Host ''
+    Read-Host 'Nyomj Entert a kilepeshez' | Out-Null
+}
