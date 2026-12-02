@@ -1,3 +1,4 @@
+// MintaAdatBetoltes: létrehozza a demó-fiókokat és betölti a minta bejelentéseket; ami már megvan, azt kihagyja.
 using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -31,6 +32,7 @@ public static class MintaAdatBetoltes
         ["Kozmuvek"] = 5
     };
 
+    // Fiókok létrehozása, majd a mintaadatok.json beolvasása.
     public static async Task Betolt(IServiceProvider szolgaltatok, string tartalomGyoker)
     {
         var felhasznalok = szolgaltatok.GetRequiredService<UserManager<IdentityUser>>();
@@ -107,6 +109,7 @@ public static class MintaAdatBetoltes
         }
     }
 
+    // Egy minta bejelentés mentése naplóval, részfeladatokkal és fotókkal.
     private static async Task Felvesz(
         ApplicationDbContext db,
         MintaBejelentes elem,

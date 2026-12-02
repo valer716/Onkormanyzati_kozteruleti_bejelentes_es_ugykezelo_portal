@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿// FotoFeltoltes: a feltöltött kép ellenőrzése. Csak JPEG vagy PNG fogadható el a tartalom alapján, legfeljebb 5 MB.
+using Microsoft.AspNetCore.Http;
 
 namespace OnkormanyzatiPortal.Models;
 

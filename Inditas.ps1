@@ -1,3 +1,4 @@
+# Inditas.ps1: lépésenként elindítja a portált, megkérdezi az adatbázis nullázását, q vagy Ctrl+C leállítja.
 $ErrorActionPreference = 'Stop'
 $gyoker = $PSScriptRoot
 $projektMappa = Join-Path $gyoker 'OnkormanyzatiPortal\OnkormanyzatiPortal'
