@@ -48,7 +48,7 @@ Az automatikus tesztek helye az `OnkormanyzatiPortal/OnkormanyzatiPortal.Tests` 
 | T23 | Jogosultsag_VezetoiOldalCsakVezetoknek_AVegrehajtoNemLatja | Szerepkör szerinti tiltás | Hozzáférés megtagadva | automata | Sikeres (2026-12-02, dotnet test; T22-T23 az engedélyező attribútumot ellenőrzi, a böngészős próba külön) |
 | T24 | Vezetoi_AtlagosMegoldasiIdo_CsakLezartUgyekbolSzamit | Átlag számítása | Csak a Lezart ügyek számítanak | automata | Sikeres (2026-12-02, dotnet test) |
 | T25 | Vezetoi_Export_NemTartalmazSzemelyesVagyBizalmasAdatot | Export tartalma | Csak kategória, állapot, darabszám | automata | Sikeres (2026-12-02, dotnet test; T22-T23 az engedélyező attribútumot ellenőrzi, a böngészős próba külön) |
-| T26 | Vezetoi_Terkep_CsakKoordinatasUgyetMutat | Hiányzó koordináta kezelése | Koordináta nélküli ügy nem kerül a térképre | kézi | Nincs futtatva |
+| T26 | Vezetoi_Terkep_CsakKoordinatasUgyetMutat | Hiányzó koordináta kezelése | Koordináta nélküli ügy nem kerül a térképre | kézi | Nincs futtatva (a felületen nem hozható létre koordináta nélküli ügy, a mintaadatban mind megvan) |
 
 ## Ügyintézői lista és követés
 
@@ -63,5 +63,5 @@ Az automatikus tesztek helye az `OnkormanyzatiPortal/OnkormanyzatiPortal.Tests` 
 
 | Azonosító | Teszt neve | Mit ellenőriz | Elvárt eredmény | Típus | Eredmény |
 |---|---|---|---|---|---|
-| T27 | Reszponziv_BejelentoUrlap_TelefonMeretben | Az űrlap és a térkép 375 px szélességben (böngésző eszközei, eszköz-nézet) | Nincs vízszintes görgetés, a mezők és a térkép használható | kézi | Nincs futtatva |
-| T28 | Reszponziv_UgyListaEsVezetoiOldal_TabletMeretben | Az ügylista és a vezetői oldal 768 px szélességben | A táblázat olvasható, a térkép és a kimutatás elfér | kézi | Nincs futtatva |
+| T27 | Reszponziv_BejelentoUrlap_TelefonMeretben | Az űrlap és a térkép 375 px szélességben (böngésző eszközei, eszköz-nézet) | Nincs vízszintes görgetés, a mezők és a térkép használható | kézi | Későbbi terv (a bemutató számítógépen lesz) |
+| T28 | Reszponziv_UgyListaEsVezetoiOldal_TabletMeretben | Az ügylista és a vezetői oldal 768 px szélességben | A táblázat olvasható, a térkép és a kimutatás elfér | kézi | Későbbi terv (a bemutató számítógépen lesz) |
