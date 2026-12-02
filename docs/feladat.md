@@ -42,7 +42,7 @@ Jelölések: **KÉSZ**, **RÉSZBEN**, **HIÁNYZIK**, **NEM KÖTELEZŐ** (a szöv
 | Áttekinthető, reszponzív felület | **RÉSZBEN** (telefonos és tabletes ellenőrzés hátra van) |
 | Legalább három szerepkör, többlépéses folyamat, keresés, szűrés, adatvalidáció, vezetői kimutatás | **KÉSZ** |
 | Mintaadatok | **KÉSZ** |
-| Dokumentált tesztesetek | **RÉSZBEN** (a tesztesetek le vannak írva, az automata tesztek és az eredmények hiányoznak) |
+| Dokumentált tesztesetek | **RÉSZBEN** (az automata tesztek lefutottak, a kézi tesztek T26, T27 és T28 még nincsenek futtatva) |
 | Adatmodell, szerepkör- és jogosultsági mátrix | **KÉSZ** |
 | Legalább egy import, export vagy külső API | **KÉSZ** (mintaadat-betöltés, JSON-export, térkép) |
 | Naplózás, hibás vagy hiányzó adatok kezelése | **KÉSZ** (a napló, a térképi pont kötelező érthető hibaüzenettel, az utca nem kötelező) |
