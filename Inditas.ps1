@@ -15,6 +15,19 @@ function Kesz($szoveg) {
     Write-Host "      $szoveg" -ForegroundColor Green
 }
 
+function AdatbazisTorlese($nev) {
+    $kapcsolat = New-Object System.Data.SqlClient.SqlConnection 'Server=(localdb)\mssqllocaldb;Database=master;Trusted_Connection=True'
+    $kapcsolat.Open()
+    try {
+        $parancs = $kapcsolat.CreateCommand()
+        $parancs.CommandText = "IF DB_ID(N'$nev') IS NOT NULL BEGIN ALTER DATABASE [$nev] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$nev]; END"
+        $parancs.ExecuteNonQuery() | Out-Null
+    }
+    finally {
+        $kapcsolat.Close()
+    }
+}
+
 function Leallitas {
     Write-Host ''
     Write-Host 'Leallitas...' -ForegroundColor Yellow
@@ -63,6 +76,16 @@ try {
     }
     else {
         Kesz "A(z) $adatbazisPeldany peldany mar futott."
+    }
+
+    Write-Host ''
+    $valasz = Read-Host '      Adatbazis nullazasa? Minden adat torlodik, a mintaadat ujra betoltodik. (i = igen, Enter = nem)'
+    if ($valasz.Trim().ToLower() -eq 'i') {
+        AdatbazisTorlese 'OnkormanyzatiPortal'
+        Kesz 'Az adatbazis torolve, az indulaskor ujra letrejon.'
+    }
+    else {
+        Kesz 'Az adatbazis marad, a korabbi adatok megmaradnak.'
     }
 
     Lepes 3 'Port ellenorzese'
