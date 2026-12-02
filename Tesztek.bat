@@ -1,4 +1,5 @@
 @echo off
+rem Tesztek.bat: lefuttatja az automata teszteket, közben az oldal nem futhat.
 cd /d "%~dp0"
 
 where dotnet >nul 2>nul

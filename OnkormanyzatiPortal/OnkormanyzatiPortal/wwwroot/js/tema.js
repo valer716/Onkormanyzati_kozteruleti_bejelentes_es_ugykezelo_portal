@@ -1,3 +1,4 @@
+// tema.js: világos és sötét téma váltása, a választást megjegyzi.
 (function () {
     var gyoker = document.documentElement;
 

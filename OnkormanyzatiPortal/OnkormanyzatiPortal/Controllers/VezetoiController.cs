@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿// VezetoiController: a vezetői oldal. Összesítések, térkép, nyitott ügyek és JSON-export.
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,6 +12,7 @@ namespace OnkormanyzatiPortal.Controllers;
 [Authorize(Roles = "Vezeto")]
 public class VezetoiController(ApplicationDbContext db) : Controller
 {
+    // Összesítések és térkép-adatok az időszak szerint.
     [HttpGet]
     public async Task<IActionResult> Index(DateTime? tol, DateTime? ig)
     {
@@ -125,6 +127,7 @@ public class VezetoiController(ApplicationDbContext db) : Controller
             adatok.Count(b => b.Allapot == BejelentesAllapot.Lezart)));
     }
 
+    // Egy ügy előnézete, módosítás nélkül.
     [HttpGet]
     public async Task<IActionResult> Reszletek(int id)
     {
@@ -159,6 +162,7 @@ public class VezetoiController(ApplicationDbContext db) : Controller
         return View(bejelentes);
     }
 
+    // Fotó megjelenítése.
     [HttpGet]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Foto(int id)
@@ -173,6 +177,7 @@ public class VezetoiController(ApplicationDbContext db) : Controller
         return File(foto.Tartalom, foto.TartalomTipus);
     }
 
+    // JSON összesítés személyes adat nélkül.
     [HttpGet]
     public async Task<IActionResult> Export()
     {
@@ -202,6 +207,7 @@ public class VezetoiController(ApplicationDbContext db) : Controller
             "bejelentesek-osszesites.json");
     }
 
+    // Irányítószám kinyerése a helyszín szövegéből.
     private static string Iranyitoszam(string helyszin)
     {
         var talalat = Regex.Match(helyszin, @"\b\d{4}\b");

@@ -1,3 +1,4 @@
+// TesztKornyezet: közös segédek a tesztekhez. Memóriában futó adatbázis, vezérlő beállítása, minta adatok.
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
