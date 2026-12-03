@@ -1,4 +1,4 @@
-// HomeController: a kezdőlap, az adatvédelmi oldal és a hibaoldal.
+// Kezdőlap, adatvédelem, hibaoldal
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Models;
 using System.Diagnostics;

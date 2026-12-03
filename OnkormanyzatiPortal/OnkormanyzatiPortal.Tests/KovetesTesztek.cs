@@ -1,4 +1,4 @@
-// KovetesTesztek: a követést kóddal és a lakossági értékelést ellenőrzi.
+// Tesztek: követés, értékelés
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Controllers;
 using OnkormanyzatiPortal.Models;

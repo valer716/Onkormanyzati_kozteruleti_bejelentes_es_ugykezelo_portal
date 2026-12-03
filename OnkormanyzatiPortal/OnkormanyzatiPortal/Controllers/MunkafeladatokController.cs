@@ -1,4 +1,4 @@
-﻿// MunkafeladatokController: a végrehajtó oldala. Látja a saját szervezet feladatait, megjegyzést és fotót rögzít, késznek jelöl.
+﻿// Végrehajtó: saját feladatok, megjegyzés, fotók
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +11,7 @@ namespace OnkormanyzatiPortal.Controllers;
 [Authorize(Roles = "Vegrehajto")]
 public class MunkafeladatokController(ApplicationDbContext db) : Controller
 {
-    // A saját szervezet feladatainak listája.
+    // Feladatlista
     [HttpGet]
     public async Task<IActionResult> Index(string? kereses, string? allapot)
     {
@@ -50,7 +50,7 @@ public class MunkafeladatokController(ApplicationDbContext db) : Controller
         return View(feladatok);
     }
 
-    // Egy feladat részletei.
+    // Feladat részletei
     [HttpGet]
     public async Task<IActionResult> Reszletek(int id)
     {
@@ -74,7 +74,7 @@ public class MunkafeladatokController(ApplicationDbContext db) : Controller
         return View(feladat);
     }
 
-    // Fotó megjelenítése.
+    // Fotó
     [HttpGet]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Foto(int id)
@@ -97,7 +97,7 @@ public class MunkafeladatokController(ApplicationDbContext db) : Controller
         return File(foto.Tartalom, foto.TartalomTipus);
     }
 
-    // Megjegyzés, előtte és utána fotó, kész jelölés.
+    // Megjegyzés, fotók, kész jelölés
     [HttpPost]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(12 * 1024 * 1024)]
@@ -196,7 +196,7 @@ public class MunkafeladatokController(ApplicationDbContext db) : Controller
         return RedirectToAction(nameof(Reszletek), new { id });
     }
 
-    // Csak a bejelentkezett felhasználó szervezetének feladatai.
+    // Saját szervezet feladatai
     private IQueryable<Reszfeladat> SajatFeladatok()
     {
         var felhasznaloId = User.FindFirstValue(ClaimTypes.NameIdentifier);
