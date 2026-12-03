@@ -3,7 +3,14 @@
 ## Indítás
 - Inditas.bat, leállítás q vagy Ctrl+C
 - Tesztek.bat, előtte leállítani az oldalt
-- belépések a README-ben
+- belépések (jelszó mindhez: Sze!2026), a többi a README-ben
+
+| Ki | E-mail |
+|---|---|
+| ügyintéző | erika.ugyintezo@portal.test |
+| végrehajtó (Útfenntartás) | balint.utfenntartas@portal.test |
+| vezető | bela.vezeto@portal.test |
+| bejelentő | nem kell belépni |
 
 ## Mit mutatunk
 1. bejelentés vendégként, kód felírása
