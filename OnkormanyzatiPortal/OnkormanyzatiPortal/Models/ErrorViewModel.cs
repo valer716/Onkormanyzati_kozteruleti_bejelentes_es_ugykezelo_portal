@@ -1,3 +1,4 @@
+// Hibaoldal adatai
 namespace OnkormanyzatiPortal.Models
 {
     public class ErrorViewModel

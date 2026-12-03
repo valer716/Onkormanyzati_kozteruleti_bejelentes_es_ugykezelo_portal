@@ -1,4 +1,5 @@
-﻿namespace OnkormanyzatiPortal.Models;
+﻿// Követő oldal adatai
+namespace OnkormanyzatiPortal.Models;
 
 public record KovetesEsemeny(DateTime IdopontUtc, BejelentesAllapot Allapot);
 

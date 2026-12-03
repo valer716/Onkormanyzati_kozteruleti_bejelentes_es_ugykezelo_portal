@@ -1,3 +1,4 @@
+// Vezetői kimutatás adatai
 namespace OnkormanyzatiPortal.Models;
 
 public record VezetoiUgySor(
