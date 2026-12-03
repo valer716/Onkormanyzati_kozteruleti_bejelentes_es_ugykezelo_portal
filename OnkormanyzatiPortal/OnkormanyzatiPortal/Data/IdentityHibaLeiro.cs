@@ -1,3 +1,4 @@
+// Magyar belépési hibaüzenetek
 using Microsoft.AspNetCore.Identity;
 
 namespace OnkormanyzatiPortal.Data;

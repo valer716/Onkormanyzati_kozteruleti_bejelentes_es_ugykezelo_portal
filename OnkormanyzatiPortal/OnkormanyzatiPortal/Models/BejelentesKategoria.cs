@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿// Kategóriák
+using System.ComponentModel.DataAnnotations;
 
 namespace OnkormanyzatiPortal.Models;
 

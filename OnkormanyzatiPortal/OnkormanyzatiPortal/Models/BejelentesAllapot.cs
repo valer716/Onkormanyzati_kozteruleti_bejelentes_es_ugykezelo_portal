@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿// Ügy állapotai
+using System.ComponentModel.DataAnnotations;
 
 namespace OnkormanyzatiPortal.Models;
 

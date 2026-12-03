@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿// Napló: változások
+using System.ComponentModel.DataAnnotations;
 
 namespace OnkormanyzatiPortal.Models;
 

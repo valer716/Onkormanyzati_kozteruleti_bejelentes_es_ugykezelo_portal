@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿// Fotó adatai
+using System.ComponentModel.DataAnnotations;
 
 namespace OnkormanyzatiPortal.Models;
 

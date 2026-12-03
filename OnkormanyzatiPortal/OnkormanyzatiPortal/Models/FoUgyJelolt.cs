@@ -1,3 +1,4 @@
+// Összevonható ügy adatai
 namespace OnkormanyzatiPortal.Models;
 
 public record FoUgyJelolt(
