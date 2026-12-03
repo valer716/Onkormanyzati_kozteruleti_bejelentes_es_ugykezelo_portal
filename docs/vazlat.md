@@ -14,6 +14,9 @@
 6. vezető: számok, térkép, export
 
 ## Felépítés
+
+![felépítés](felepites.svg)
+
 ASP.NET Core MVC, .NET 10, Entity Framework Core, SQL Server LocalDB, Identity, Bootstrap, Leaflet, Chart.js
 
 - Program.cs: innen indul, beállítások, webszerver
@@ -50,11 +53,24 @@ Mappa: OnkormanyzatiPortal/OnkormanyzatiPortal, a szám a sor.
 | térkép a beküldésnél | Views/Bejelentesek/Letrehozas.cshtml 92 |
 | térkép, diagramok a vezetőnél | Views/Vezetoi/Index.cshtml 473, 356 |
 
-## Ha kérdezik
-- Jogosultság: [Authorize(Roles = "...")] a controllereken, a bejelentő nem lát ügyintézői oldalt
-- Követőkód: 6 szám, nem kell hozzá fiók, csak állapotot és határidőt mutat
-- Napló: minden változás bekerül, ebből épül az idővonal
+## Diagramok a vezetői oldalon
+Chart.js (JavaScript könyvtár, nem ASP.NET elem), a számokat a VezetoiController adja. Views/Vezetoi/Index.cshtml.
+
+| Diagram | Típus | Sor |
+|---|---|---|
+| kategóriák: nyitott, lezárt, egyéb | oszlop | 356 |
+| állapotok | gyűrű | 374 |
+| érkezett bejelentések 12 hónapban | oszlop | 388 |
+
+## Megoldások
+- jogosultság: [Authorize(Roles = "...")] a controllereken, a bejelentő nem lát ügyintézői oldalt
+- követőkód: 6 szám, nem kell fiók, csak állapot és határidő látszik
+- napló: minden változás bekerül, ebből épül az idővonal
 - Verzio mező: két ember ne írja felül egymást
-- Fotó: a fájl tartalmát nézzük, nem a kiterjesztést
-- Tesztek: memóriában futó SQLite, a rendes adatbázist nem bántják
-- Mintaadat: győri bejelentések, saját gyűjtő szkripttel (MintaAdatok/Generator), név és hozzászólás nélkül
+- fotó: a fájl belsejét ellenőrizzük (tényleg JPEG vagy PNG), mert a .jpg végződést bármire rá lehet írni
+- mintaadat: győri bejelentések, saját gyűjtő szkripttel (MintaAdatok/Generator), név és hozzászólás nélkül
+
+## Tesztek
+- Tesztek.bat kiírja egyenként
+- OnkormanyzatiPortal.Tests mappa
+- memóriában futó SQLite, a rendes adatbázist nem bántják

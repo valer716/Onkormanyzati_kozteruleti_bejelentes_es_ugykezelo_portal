@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#000">
+  <rect width="900" height="560" fill="#fff"/>
+  <defs>
+    <marker id="nyil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <g fill="none" stroke="#000" stroke-width="1.5">
+    <rect x="30" y="200" width="150" height="90"/>
+    <rect x="300" y="30" width="300" height="60"/>
+    <rect x="300" y="150" width="300" height="190"/>
+    <rect x="720" y="150" width="150" height="80"/>
+    <rect x="720" y="270" width="150" height="80"/>
+    <rect x="300" y="420" width="300" height="90"/>
+    <rect x="720" y="420" width="150" height="90"/>
+  </g>
+
+  <g fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#nyil)">
+    <path d="M450,90 L450,148"/>
+    <path d="M180,225 L298,225"/>
+    <path d="M298,265 L182,265"/>
+    <path d="M600,190 L718,190"/>
+    <path d="M450,340 L450,418"/>
+    <path d="M600,465 L718,465"/>
+  </g>
+  <path d="M600,310 L718,310" fill="none" stroke="#000" stroke-width="1.5"/>
+
+  <g text-anchor="middle">
+    <text x="105" y="240" font-weight="bold">Böngésző</text>
+    <text x="105" y="262">localhost:5131</text>
+
+    <text x="450" y="55" font-weight="bold">Program.cs</text>
+    <text x="450" y="76">innen indul: beállítás, webszerver</text>
+
+    <text x="450" y="178" font-weight="bold">Controllers</text>
+    <text x="450" y="208">BejelentesekController</text>
+    <text x="450" y="226" font-size="12">beküldés, követés, ügyintéző</text>
+    <text x="450" y="254">MunkafeladatokController</text>
+    <text x="450" y="272" font-size="12">végrehajtó</text>
+    <text x="450" y="300">VezetoiController</text>
+    <text x="450" y="318" font-size="12">kimutatás, térkép, export</text>
+
+    <text x="795" y="185" font-weight="bold">Models</text>
+    <text x="795" y="207">adatosztályok</text>
+
+    <text x="795" y="305" font-weight="bold">Areas/Identity</text>
+    <text x="795" y="327">belépés, jogok</text>
+
+    <text x="450" y="450" font-weight="bold">Data / ApplicationDbContext</text>
+    <text x="450" y="474">Entity Framework Core</text>
+    <text x="450" y="494">objektumok és táblák között</text>
+
+    <text x="795" y="458" font-weight="bold">Adatbázis</text>
+    <text x="795" y="480">SQL Server</text>
+    <text x="795" y="498">LocalDB</text>
+
+    <text x="239" y="215" font-size="12">kérés</text>
+    <text x="239" y="284" font-size="12">oldal (Views)</text>
+  </g>
+
+  <text x="30" y="320" font-size="12">Views: Razor oldalak</text>
+  <text x="30" y="338" font-size="12">wwwroot: stílus, JavaScript,</text>
+  <text x="30" y="356" font-size="12">Leaflet (térkép), Chart.js (diagram)</text>
+</svg>
