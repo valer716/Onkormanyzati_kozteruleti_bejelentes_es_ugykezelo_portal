@@ -1,4 +1,4 @@
-// Tesztek: beküldés, fotó
+﻿// Tesztek: beküldés, fotó
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Controllers;
@@ -25,7 +25,7 @@ public class BejelentesLetrehozasTesztek
         return Validator.TryValidateObject(bejelentes, kontextus, new List<ValidationResult>(), true);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Beküldés: érvényes bejelentés mentése")]
     public async Task Letrehozas_Elmenti_ErvenyesAdatokkal()
     {
         using var kornyezet = new TesztKornyezet();
@@ -44,7 +44,7 @@ public class BejelentesLetrehozasTesztek
         Assert.Single(adatbazis.BejelentesNaplok.ToList());
     }
 
-    [Theory]
+    [Theory(DisplayName = "Beküldés: a cím kötelező")]
     [InlineData("", false)]
     [InlineData("   ", false)]
     [InlineData("Rovid cim", true)]
@@ -56,7 +56,7 @@ public class BejelentesLetrehozasTesztek
         Assert.Equal(vartErvenyes, ModellErvenyes(bejelentes));
     }
 
-    [Fact]
+    [Fact(DisplayName = "Beküldés: a cím legfeljebb 120 karakter")]
     public void Cim_NemLehetHosszabbSzazhuszKarakternel()
     {
         var bejelentes = UjUrlapAdat();
@@ -68,7 +68,7 @@ public class BejelentesLetrehozasTesztek
         Assert.False(ModellErvenyes(bejelentes));
     }
 
-    [Theory]
+    [Theory(DisplayName = "Beküldés: érvénytelen koordináta elutasítása")]
     [InlineData("91", "17.63")]
     [InlineData("-91", "17.63")]
     [InlineData("47.68", "181")]
@@ -88,7 +88,7 @@ public class BejelentesLetrehozasTesztek
         Assert.Empty(adatbazis.Bejelentesek.ToList());
     }
 
-    [Fact]
+    [Fact(DisplayName = "Beküldés: helyszín nélkül, térképi ponttal")]
     public async Task Letrehozas_HelyszinNelkulIsElmentheto_TerkepiPonttal()
     {
         using var kornyezet = new TesztKornyezet();
@@ -102,7 +102,7 @@ public class BejelentesLetrehozasTesztek
         Assert.Equal("Térképi pont: 47.68000, 17.63000", mentett.Helyszin);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Beküldés: koordináta nélkül elutasítás")]
     public async Task Letrehozas_Elutasitja_KoordinataEsHelyszinNelkul()
     {
         using var kornyezet = new TesztKornyezet();
@@ -115,7 +115,7 @@ public class BejelentesLetrehozasTesztek
         Assert.Empty(adatbazis.Bejelentesek.ToList());
     }
 
-    [Fact]
+    [Fact(DisplayName = "Fotó: JPEG mentése")]
     public async Task Letrehozas_ElmentiAFotot_HaJpegetToltenekFel()
     {
         using var kornyezet = new TesztKornyezet();
@@ -129,7 +129,7 @@ public class BejelentesLetrehozasTesztek
         Assert.Equal("image/jpeg", kep.TartalomTipus);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Fotó: nem kép elutasítása")]
     public async Task Fotofeltoltes_Elutasitja_NemJpegVagyPngFajlt_AKiterjesztesNemSzamit()
     {
         var szovegesTartalom = System.Text.Encoding.UTF8.GetBytes("ez nem kep, csak szoveg");
@@ -139,7 +139,7 @@ public class BejelentesLetrehozasTesztek
             () => FotoFeltoltes.BeolvasAsync(fajl, BejelentesFotoTipus.Bejelentes));
     }
 
-    [Fact]
+    [Fact(DisplayName = "Fotó: PNG elfogadása")]
     public async Task Fotofeltoltes_Elfogadja_PngFajlt()
     {
         var fajl = TesztKornyezet.UjFeltoltottFajl(TesztKornyezet.ErvenyesPngBajtok(), "kep.png");
@@ -150,7 +150,7 @@ public class BejelentesLetrehozasTesztek
         Assert.Equal("image/png", kep.TartalomTipus);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Fotó: 5 MB felett elutasítás")]
     public async Task Fotofeltoltes_Elutasitja_OtMegabajtFelettiFajlt()
     {
         var tulNagyTartalom = new byte[5 * 1024 * 1024 + 1];
@@ -163,7 +163,7 @@ public class BejelentesLetrehozasTesztek
             () => FotoFeltoltes.BeolvasAsync(fajl, BejelentesFotoTipus.Bejelentes));
     }
 
-    [Fact]
+    [Fact(DisplayName = "Fotó: nincs fájl")]
     public async Task Fotofeltoltes_NullatAdVissza_HaNincsFajl()
     {
         var kep = await FotoFeltoltes.BeolvasAsync(null, BejelentesFotoTipus.Bejelentes);

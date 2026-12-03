@@ -46,7 +46,7 @@ Szükséges (Windows):
 - **.NET 10 SDK**: dotnet.microsoft.com/download
 - **SQL Server LocalDB**: a Visual Studio telepítőjében (Visual Studio Installer, Egyedi összetevők, "SQL Server Express LocalDB"), vagy az SQL Server Express telepítőjével
 
-Indítás: dupla kattintás az `Inditas.bat` fájlra. Az ablak kiírja, mi indul: adatbázis, fordítás, webszerver. Az elején megkérdezi, hogy nullázza-e az adatbázist (Enter: nem, az adatok megmaradnak; `i`: törlés, és újra létrejön a mintaadattal). Ezután megnyílik a böngésző a `http://localhost:5131` címen. Leállítás: `q` vagy Ctrl+C az ablakban, ez leállítja a webszervert is. A térkép és a diagramok internetről töltődnek be, ezért netkapcsolat kell.
+Indítás: dupla kattintás az `Inditas.bat` fájlra. Az ablak kiírja, mi indul: adatbázis, fordítás, webszerver. Az elején 5 másodpercig lehet beírni, hogy `igen`: ekkor az adatbázis törlődik és a mintaadattal újra létrejön, különben az adatok megmaradnak. Az adatbázis fájljai a projekt `adatbazis` mappájában vannak. Ezután megnyílik a böngésző a `http://localhost:5131` címen. Leállítás: `q` vagy Ctrl+C az ablakban, ez leállítja a webszervert is. A térkép és a diagramok internetről töltődnek be, ezért netkapcsolat kell.
 
 Tesztek: dupla kattintás a `Tesztek.bat` fájlra, vagy `dotnet test` az `OnkormanyzatiPortal` mappában. A futtatás minden tesztet kiír az eredményével. Futó oldal mellett nem indítható, előbb le kell állítani az oldalt. A tesztek memóriában futó SQLite adatbázist használnak, a valódi adatbázishoz nem nyúlnak. A tesztesetek és az eredményeik: `docs/tesztesetek.md`.
 

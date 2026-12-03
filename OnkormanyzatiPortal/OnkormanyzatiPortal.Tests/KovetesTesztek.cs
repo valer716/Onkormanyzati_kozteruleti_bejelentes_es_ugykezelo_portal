@@ -1,4 +1,4 @@
-// Tesztek: követés, értékelés
+﻿// Tesztek: követés, értékelés
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Controllers;
 using OnkormanyzatiPortal.Models;
@@ -7,7 +7,7 @@ namespace OnkormanyzatiPortal.Tests;
 
 public class KovetesTesztek
 {
-    [Fact]
+    [Fact(DisplayName = "Követés: ismeretlen kód")]
     public async Task Kovetes_NemTalalhato_IsmeretlenKoddal()
     {
         using var kornyezet = new TesztKornyezet();
@@ -22,7 +22,7 @@ public class KovetesTesztek
         Assert.Contains("Nem található bejelentés ezzel a kóddal.", hibak);
     }
 
-    [Theory]
+    [Theory(DisplayName = "Követés: 6 számjegyű kód, szóközzel is")]
     [InlineData("123456")]
     [InlineData("123 456")]
     [InlineData(" 123-456 ")]
@@ -41,7 +41,7 @@ public class KovetesTesztek
         Assert.Equal(BejelentesAllapot.Uj, modell.Allapot);
     }
 
-    [Theory]
+    [Theory(DisplayName = "Követés: hibás kód üzenete")]
     [InlineData("123")]
     [InlineData("1234567")]
     [InlineData("abcdef")]
@@ -59,7 +59,7 @@ public class KovetesTesztek
         Assert.Contains("Adj meg érvényes, 6 számjegyű követőkódot.", hibak);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Követés: csak állapot és határidő látszik")]
     public void Kovetes_CsakAllapototEsHataridotMutat_NincsBenneCimLeirasVagyHelyszin()
     {
         var tulajdonsagok = typeof(BejelentesKovetesNezet).GetProperties().Select(t => t.Name).ToList();
@@ -71,7 +71,7 @@ public class KovetesTesztek
         Assert.Contains("Hatarido", tulajdonsagok);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Követés: állapot-idővonal")]
     public async Task Kovetes_StatuszIdovonalat_AllapotvaltozasbolEpitiFel()
     {
         using var kornyezet = new TesztKornyezet();
@@ -101,7 +101,7 @@ public class KovetesTesztek
         Assert.Equal(BejelentesAllapot.Ellenorizve, esemeny.Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Értékelés: csak lezárt ügyre, egyszer")]
     public async Task Ertekel_CsakLezartUgyreMukodik_EsCsakEgyszer()
     {
         using var kornyezet = new TesztKornyezet();
@@ -121,7 +121,7 @@ public class KovetesTesztek
         Assert.Equal(4, lezartUgy.Ertekeles);
     }
 
-    [Theory]
+    [Theory(DisplayName = "Értékelés: csak 1-5 pont")]
     [InlineData(0)]
     [InlineData(6)]
     [InlineData(-1)]

@@ -1,4 +1,4 @@
-// Tesztek: ügyintézés, lista
+﻿// Tesztek: ügyintézés, lista
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Controllers;
 using OnkormanyzatiPortal.Models;
@@ -7,7 +7,7 @@ namespace OnkormanyzatiPortal.Tests;
 
 public class UgyintezoiFolyamatTesztek
 {
-    [Fact]
+    [Fact(DisplayName = "Ellenőrzés: múltbeli határidő elutasítása")]
     public async Task Ellenoriz_Elutasitja_MultbeliHatarido()
     {
         using var kornyezet = new TesztKornyezet();
@@ -22,7 +22,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal(BejelentesAllapot.Uj, ellenorzoAdatbazis.Bejelentesek.Single().Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Ellenőrzés: állapotváltás és napló")]
     public async Task Ellenoriz_UjbolEllenorizveAllapotba_NaplozMuveletet()
     {
         using var kornyezet = new TesztKornyezet();
@@ -43,7 +43,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal("teszt-felhasznalo", naplosor.FelhasznaloId);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Kiosztás: túl késői határidő elutasítása")]
     public async Task Kioszt_Elutasitja_AzUgyHataridejetMeghaladoFeladathatarido()
     {
         using var kornyezet = new TesztKornyezet();
@@ -59,7 +59,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal(BejelentesAllapot.Ellenorizve, ellenorzoAdatbazis.Bejelentesek.Single().Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Kiosztás: részfeladat, Folyamatban állapot")]
     public async Task Kioszt_FolyamatbaAllitjaAzUgyet_EsLetrehozzaAReszfeladatot()
     {
         using var kornyezet = new TesztKornyezet();
@@ -76,7 +76,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal(BejelentesAllapot.Folyamatban, ellenorzoAdatbazis.Bejelentesek.Single().Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Kiosztás: ellenőrzés előtt nem lehet")]
     public async Task Kioszt_NemMukodik_HaAzUgyMegNincsEllenorizve()
     {
         using var kornyezet = new TesztKornyezet();
@@ -89,7 +89,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.IsType<BadRequestObjectResult>(eredmeny);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Összevonás: csak azonos kategória")]
     public async Task KulonlegesKezeles_Osszevon_CsakAzonosKategoriaval()
     {
         using var kornyezet = new TesztKornyezet();
@@ -109,7 +109,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal(azonosKategoriaju.Id, osszevont.FoBejelentesId);
     }
 
-    [Theory]
+    [Theory(DisplayName = "Elutasítás: indoklás kötelező")]
     [InlineData("teves", null)]
     [InlineData("teves", "   ")]
     [InlineData("hataskor", "")]
@@ -126,7 +126,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal(BejelentesAllapot.Ellenorizve, adatbazis.Bejelentesek.Find(ugy.Id)!.Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Elutasítás: indoklás legfeljebb 80 karakter")]
     public async Task KulonlegesKezeles_Teves_NyolcvanKarakternelHosszabbIndokotElutasit()
     {
         using var kornyezet = new TesztKornyezet();
@@ -140,7 +140,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal(BejelentesAllapot.Ellenorizve, adatbazis.Bejelentesek.Find(ugy.Id)!.Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Téves bejelentés: indokkal, naplózva")]
     public async Task KulonlegesKezeles_Teves_IndokkalMegtortenikEsNaplozodik()
     {
         using var kornyezet = new TesztKornyezet();
@@ -156,7 +156,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Contains("Nem kozteruleti problema", naplosor.Muvelet);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Adatjavítás: mentés és napló")]
     public async Task Pontosit_MentiAzAdatokatEsNaploz()
     {
         using var kornyezet = new TesztKornyezet();
@@ -175,7 +175,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Single(ellenorzoAdatbazis.BejelentesNaplok.ToList());
     }
 
-    [Fact]
+    [Fact(DisplayName = "Adatjavítás: üres cím elutasítása")]
     public async Task Pontosit_NemMenti_HaAzUjCimUres()
     {
         using var kornyezet = new TesztKornyezet();
@@ -189,7 +189,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal("Eredeti cim", adatbazis.Bejelentesek.Find(ugy.Id)!.Cim);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Párhuzamos módosítás: nem írja felül")]
     public async Task Mentes_NemMenthetoElavultVerzioval_ParhuzamosModositasnal()
     {
         using var kornyezet = new TesztKornyezet();
@@ -211,7 +211,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.NotNull(elavultPeldany);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Lista: szűrés állapotra és kategóriára")]
     public async Task Lista_TobbAllapotraEsKategoriaraSzurheto()
     {
         using var kornyezet = new TesztKornyezet();
@@ -233,7 +233,7 @@ public class UgyintezoiFolyamatTesztek
         Assert.Equal(new[] { "A", "B" }, lista.Select(b => b.Cim).ToArray());
     }
 
-    [Fact]
+    [Fact(DisplayName = "Lista: rendezés")]
     public async Task Lista_CsokkenoAzonositoSzerintRendezheto()
     {
         using var kornyezet = new TesztKornyezet();

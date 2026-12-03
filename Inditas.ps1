@@ -21,6 +21,65 @@ function AdatbazisTorlese($nev) {
     }
 }
 
+function AdatbazisElokeszitese($nev) {
+    $mappa = Join-Path $PSScriptRoot 'adatbazis'
+    $adatFajl = Join-Path $mappa "$nev.mdf"
+    $naploFajl = Join-Path $mappa "${nev}_log.ldf"
+    New-Item -ItemType Directory -Path $mappa -Force | Out-Null
+
+    $csatolas = if (Test-Path -LiteralPath $adatFajl) { 'FOR ATTACH' } else { '' }
+    $fajlok = "ON (NAME=N'$nev', FILENAME=N'$($adatFajl.Replace("'", "''"))')"
+    if (Test-Path -LiteralPath $naploFajl) {
+        $fajlok += ", (FILENAME=N'$($naploFajl.Replace("'", "''"))')"
+    }
+    elseif (-not $csatolas) {
+        $fajlok += " LOG ON (NAME=N'${nev}_log', FILENAME=N'$($naploFajl.Replace("'", "''"))')"
+    }
+
+    $kapcsolat = New-Object System.Data.SqlClient.SqlConnection 'Server=(localdb)\mssqllocaldb;Database=master;Trusted_Connection=True'
+    $kapcsolat.Open()
+    try {
+        $parancs = $kapcsolat.CreateCommand()
+        $parancs.CommandText = "SELECT DB_ID(N'$nev')"
+        if ($parancs.ExecuteScalar() -is [DBNull]) {
+            $parancs.CommandText = "CREATE DATABASE [$nev] $fajlok $csatolas"
+            $parancs.ExecuteNonQuery() | Out-Null
+        }
+    }
+    finally {
+        $kapcsolat.Close()
+    }
+}
+
+function NullazasKerese {
+    Write-Host 'Adatbázis nullázása? Írd be: igen (5 mp)'
+    $beirt = ''
+    $hatarido = (Get-Date).AddSeconds(5)
+    while ((Get-Date) -lt $hatarido) {
+        if ([Console]::KeyAvailable) {
+            $billentyu = [Console]::ReadKey($true)
+            if ($billentyu.Key -eq 'Enter') {
+                break
+            }
+            if ($billentyu.Key -eq 'Backspace') {
+                if ($beirt.Length -gt 0) {
+                    $beirt = $beirt.Substring(0, $beirt.Length - 1)
+                    Write-Host -NoNewline "`b `b"
+                }
+            }
+            else {
+                $beirt += $billentyu.KeyChar
+                Write-Host -NoNewline $billentyu.KeyChar
+            }
+        }
+        else {
+            Start-Sleep -Milliseconds 50
+        }
+    }
+    Write-Host ''
+    return $beirt.Trim().ToLower() -eq 'igen'
+}
+
 function Leallitas {
     Write-Host ''
     Write-Host 'Leállítás'
@@ -61,13 +120,17 @@ try {
         $localDbIndultMiattam = $true
     }
 
-    if ($kezelhetoBillentyuzet) {
-        $valasz = "$(Read-Host 'Adatbázis nullázása? (i / Enter)')"
-        if ($valasz.Trim().ToLower() -eq 'i') {
-            AdatbazisTorlese 'OnkormanyzatiPortal'
-            Write-Host 'Adatbázis törölve'
+    if ($kezelhetoBillentyuzet -and (NullazasKerese)) {
+        AdatbazisTorlese 'OnkormanyzatiPortal'
+        foreach ($fajl in 'OnkormanyzatiPortal.mdf', 'OnkormanyzatiPortal_log.ldf') {
+            Remove-Item -LiteralPath (Join-Path $PSScriptRoot "adatbazis\$fajl") -ErrorAction SilentlyContinue
         }
+        Write-Host 'Adatbázis törölve'
     }
+    else {
+        Write-Host 'Adatok megmaradnak'
+    }
+    AdatbazisElokeszitese 'OnkormanyzatiPortal'
 
     Write-Host 'Program fordítása'
     $forditas = & dotnet build $projektMappa --nologo -v quiet -clp:ErrorsOnly

@@ -1,4 +1,4 @@
-// Tesztek: jogosultság, vezetői kimutatás
+﻿// Tesztek: jogosultság, vezetői kimutatás
 using System.Reflection;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
@@ -10,7 +10,7 @@ namespace OnkormanyzatiPortal.Tests;
 
 public class JogosultsagEsKimutatasTesztek
 {
-    [Theory]
+    [Theory(DisplayName = "Jogosultság: ügyintézői műveletek védve")]
     [InlineData(nameof(BejelentesekController.Index))]
     [InlineData(nameof(BejelentesekController.Reszletek))]
     [InlineData(nameof(BejelentesekController.Ellenoriz))]
@@ -29,7 +29,7 @@ public class JogosultsagEsKimutatasTesztek
         Assert.Equal("Ugyintezo", jogosultsag.Roles);
     }
 
-    [Theory]
+    [Theory(DisplayName = "Jogosultság: lakossági oldalak nyilvánosak")]
     [InlineData(nameof(BejelentesekController.Letrehozas))]
     [InlineData(nameof(BejelentesekController.Kovetes))]
     [InlineData(nameof(BejelentesekController.KovetesKeres))]
@@ -41,7 +41,7 @@ public class JogosultsagEsKimutatasTesztek
         Assert.All(muveletek, muvelet => Assert.Null(muvelet.GetCustomAttribute<AuthorizeAttribute>()));
     }
 
-    [Fact]
+    [Fact(DisplayName = "Jogosultság: munkafeladatok csak végrehajtónak")]
     public void Jogosultsag_MunkafeladatokOldalCsakVegrehajtoknak()
     {
         var jogosultsag = typeof(MunkafeladatokController).GetCustomAttribute<AuthorizeAttribute>();
@@ -50,7 +50,7 @@ public class JogosultsagEsKimutatasTesztek
         Assert.Equal("Vegrehajto", jogosultsag.Roles);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Jogosultság: vezetői oldal csak vezetőnek")]
     public void Jogosultsag_VezetoiOldalCsakVezetoknek_AVegrehajtoNemLatja()
     {
         var jogosultsag = typeof(VezetoiController).GetCustomAttribute<AuthorizeAttribute>();
@@ -61,7 +61,7 @@ public class JogosultsagEsKimutatasTesztek
         Assert.DoesNotContain("Ugyintezo", jogosultsag.Roles);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Vezetői: átlagos megoldási idő")]
     public async Task Vezetoi_AtlagosMegoldasiIdo_CsakLezartUgyekbolSzamit()
     {
         using var kornyezet = new TesztKornyezet();
@@ -82,7 +82,7 @@ public class JogosultsagEsKimutatasTesztek
         Assert.Equal(2, kimutatas.LezartUgy);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Vezetői: időszak szűrő")]
     public async Task Vezetoi_IdoszakSzuro_CsakABeallitottIntervallumUgyeitSzamolja()
     {
         using var kornyezet = new TesztKornyezet();
@@ -97,7 +97,7 @@ public class JogosultsagEsKimutatasTesztek
         Assert.Equal(1, kimutatas.OsszesUgy);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Vezetői: export személyes adat nélkül")]
     public async Task Vezetoi_Export_NemTartalmazSzemelyesVagyBizalmasAdatot()
     {
         using var kornyezet = new TesztKornyezet();
