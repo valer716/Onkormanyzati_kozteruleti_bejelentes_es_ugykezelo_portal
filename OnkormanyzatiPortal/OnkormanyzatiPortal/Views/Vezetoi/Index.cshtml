@@ -169,9 +169,9 @@
                 }
                 else
                 {
-                    <link rel="stylesheet" href="https://unpkg.com/leaflet@@1.9.4/dist/leaflet.css" />
-                    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@@1.5.3/dist/MarkerCluster.css" />
-                    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@@1.5.3/dist/MarkerCluster.Default.css" />
+                    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+                    <link rel="stylesheet" href="~/lib/leaflet.markercluster/MarkerCluster.css" />
+                    <link rel="stylesheet" href="~/lib/leaflet.markercluster/MarkerCluster.Default.css" />
 
                     <div id="vezetoiTerkep" class="border rounded" style="height: 55vh; min-height: 360px;"
                          aria-label="Nyitott ügyek térképe"></div>
@@ -342,9 +342,9 @@ else
 <script type="application/json" id="grafikonAdat">@Html.Raw(JsonSerializer.Serialize(grafikonAdat))</script>
 
 @section Scripts {
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="https://unpkg.com/leaflet@@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/leaflet.markercluster@@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="~/lib/chartjs/chart.umd.min.js"></script>
+    <script src="~/lib/leaflet/leaflet.js"></script>
+    <script src="~/lib/leaflet.markercluster/leaflet.markercluster.js"></script>
     <script>
         const grafikonAdat = JSON.parse(document.getElementById("grafikonAdat").textContent);
 
