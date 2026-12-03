@@ -1,4 +1,4 @@
-// Tesztek: végrehajtás, lezárás
+﻿// Tesztek: végrehajtás, lezárás
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Controllers;
 using OnkormanyzatiPortal.Models;
@@ -9,7 +9,7 @@ public class VegrehajtasEsLezarasTesztek
 {
     private const string VegrehajtoAzonosito = "vegrehajto-1";
 
-    [Fact]
+    [Fact(DisplayName = "Végrehajtás: megjegyzés kötelező")]
     public async Task Rogzit_MegjegyzesNelkulNemMenthet()
     {
         using var kornyezet = new TesztKornyezet();
@@ -25,7 +25,7 @@ public class VegrehajtasEsLezarasTesztek
         Assert.False(adatbazis.Reszfeladatok.Find(feladat.Id)!.Elkeszult);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Végrehajtás: más szervezet feladata tiltott")]
     public async Task Rogzit_IdegenSzervezetFeladatatNemModosithatja()
     {
         using var kornyezet = new TesztKornyezet();
@@ -41,7 +41,7 @@ public class VegrehajtasEsLezarasTesztek
         Assert.False(adatbazis.Reszfeladatok.Find(feladat.Id)!.Elkeszult);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Végrehajtás: minden kész, Lezárásra vár")]
     public async Task Rogzit_LezarasraVarAllapotbaVisz_HaMindenReszfeladatKesz()
     {
         using var kornyezet = new TesztKornyezet();
@@ -58,7 +58,7 @@ public class VegrehajtasEsLezarasTesztek
         Assert.Equal(BejelentesAllapot.LezarasraVar, ellenorzoAdatbazis.Bejelentesek.Single().Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Végrehajtás: nyitott feladatnál Folyamatban marad")]
     public async Task Rogzit_FolyamatbanHagyjaAzUgyet_HaMarVanMasikNyitottFeladat()
     {
         using var kornyezet = new TesztKornyezet();
@@ -75,7 +75,7 @@ public class VegrehajtasEsLezarasTesztek
         Assert.Equal(BejelentesAllapot.Folyamatban, ellenorzoAdatbazis.Bejelentesek.Single().Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Végrehajtás: fotó mentése")]
     public async Task Rogzit_ElmentiAzElotteFotot_HaErvenyesKepetToltenekFel()
     {
         using var kornyezet = new TesztKornyezet();
@@ -94,7 +94,7 @@ public class VegrehajtasEsLezarasTesztek
         Assert.Equal(feladat.Id, kep.ReszfeladatId);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Lezárás: félkész ügy nem zárható le")]
     public async Task Lezar_NemZarhatoLe_HaVanKeszulatlanReszfeladat()
     {
         using var kornyezet = new TesztKornyezet();
@@ -111,7 +111,7 @@ public class VegrehajtasEsLezarasTesztek
         Assert.Equal(BejelentesAllapot.LezarasraVar, ellenorzoAdatbazis.Bejelentesek.Single().Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Lezárás: feladat nélkül nem zárható le")]
     public async Task Lezar_NemZarhatoLe_HaNincsReszfeladat()
     {
         using var kornyezet = new TesztKornyezet();
@@ -126,7 +126,7 @@ public class VegrehajtasEsLezarasTesztek
         Assert.Equal(BejelentesAllapot.LezarasraVar, ellenorzoAdatbazis.Bejelentesek.Single().Allapot);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Lezárás: sikeres")]
     public async Task Lezar_Lezarja_HaMindenReszfeladatKesz()
     {
         using var kornyezet = new TesztKornyezet();
