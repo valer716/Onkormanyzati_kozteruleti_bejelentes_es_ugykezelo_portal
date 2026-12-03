@@ -109,7 +109,7 @@ Kezdeti adat: Útfenntartás, Köztisztaság, Közvilágítás, Közterület-fel
 
 - A `Kovetokod` egyedi, ahol van értéke. Rövid, 6 számjegyű véletlen szám, hogy a lakos meg tudja jegyezni és be tudja gépelni. Aki ismeri, látja az ügy állapotát és határidejét, ezért a kód találgatható; éles rendszerben hosszabb kód vagy a próbálkozások korlátozása kellene.
 - A `Verzio` minden módosításkor új értéket kap; elavult módosítás nem menthető el.
-- A fotó fogadásakor a fájl tartalma is ellenőrzésre kerül, nem csak a kiterjesztés.
+- A fotó fogadásakor a fájl tartalma kerül ellenőrzésre (JPEG vagy PNG), a kiterjesztés nem számít.
 - Törlő felület nincs, ügy és napló nem törölhető az alkalmazásból.
 - A bejelentő neve és e-mail-címe nem tárolódik.
 
