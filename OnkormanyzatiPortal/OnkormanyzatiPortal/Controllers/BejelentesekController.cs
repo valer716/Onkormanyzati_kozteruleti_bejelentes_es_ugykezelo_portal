@@ -1,4 +1,4 @@
-﻿// BejelentesekController: a bejelentések kezelése. A lakosság beküld, követ és értékel, az ügyintéző listáz, ellenőriz, kioszt és lezár.
+﻿// Bejelentések: beküldés, követés, ügyintézés
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Data;
 using OnkormanyzatiPortal.Models;
@@ -21,14 +21,14 @@ public class BejelentesekController : Controller
         _db = db;
     }
 
-    // Beküldő űrlap megjelenítése.
+    // Beküldő űrlap
     [HttpGet]
     public IActionResult Letrehozas()
     {
         return View(new Bejelentes());
     }
 
-    // Új bejelentés mentése: koordináta, fotó, követőkód, első naplósor.
+    // Bejelentés mentése: koordináta, fotó, követőkód, napló
     [HttpPost]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(6 * 1024 * 1024)]
@@ -104,7 +104,7 @@ public class BejelentesekController : Controller
         TempData["Kovetokod"] = kod;
         return RedirectToAction(nameof(Kovetes));
     }
-    // 6 számjegyű követőkód, ütközésnél újat sorsol.
+    // 6 számjegyű követőkód
     private async Task<string> UjKovetokodAsync()
     {
         while (true)
@@ -155,7 +155,7 @@ public class BejelentesekController : Controller
             && Math.Abs(ertek) <= hatar;
     }
 
-    // Ügyintézői lista: szűrés, rendezés, lapozás.
+    // Ügyintézői lista: szűrés, rendezés, lapozás
     [HttpGet]
     [Authorize(Roles = "Ugyintezo")]
     public async Task<IActionResult> Index(
@@ -221,7 +221,7 @@ public class BejelentesekController : Controller
 
         return View(lista);
     }
-    // Egy ügy részletei az ügyintézőnek.
+    // Ügy részletei
     [HttpGet]
     [Authorize(Roles = "Ugyintezo")]
     public async Task<IActionResult> Reszletek(int id)
@@ -236,7 +236,7 @@ public class BejelentesekController : Controller
         return await ReszletekNezet(bejelentes);
     }
 
-    // Határidő megadása, az állapot Ellenőrizve lesz.
+    // Ellenőrzés, határidő
     [HttpPost]
     [Authorize(Roles = "Ugyintezo")]
     [ValidateAntiForgeryToken]
@@ -292,7 +292,7 @@ public class BejelentesekController : Controller
         return RedirectToAction(nameof(Reszletek), new { id });
     }
 
-    // Cím, leírás, helyszín és kategória javítása.
+    // Ügyadatok javítása
     [HttpPost]
     [Authorize(Roles = "Ugyintezo")]
     [ValidateAntiForgeryToken]
@@ -353,7 +353,7 @@ public class BejelentesekController : Controller
         return RedirectToAction(nameof(Reszletek), "Bejelentesek", new { id }, "adatok");
     }
 
-    // Összevonható ügyek a közelben.
+    // Közeli, összevonható ügyek
     private async Task<List<FoUgyJelolt>> FoUgyJeloltek(Bejelentes bejelentes)
     {
         var jeloltek = await _db.Bejelentesek
@@ -393,7 +393,7 @@ public class BejelentesekController : Controller
         return fold * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
     }
 
-    // Az ügy oldalához a részfeladatok, fotók, napló és főügy-jelöltek.
+    // Részletek adatai: feladatok, fotók, napló
     private async Task<IActionResult> ReszletekNezet(Bejelentes bejelentes)
     {
         ViewBag.Reszfeladatok = await _db.Reszfeladatok
@@ -433,7 +433,7 @@ public class BejelentesekController : Controller
         return View(nameof(Reszletek), bejelentes);
     }
 
-    // Részfeladat kiosztása egy szervezetnek, az állapot Folyamatban lesz.
+    // Feladat kiosztása
     [HttpPost]
     [Authorize(Roles = "Ugyintezo")]
     [ValidateAntiForgeryToken]
@@ -505,7 +505,7 @@ public class BejelentesekController : Controller
         TempData["Siker"] = "A részfeladatot kiosztottuk.";
         return RedirectToAction(nameof(Reszletek), new { id });
     }
-    // Lezárás, ha minden részfeladat kész.
+    // Ügy lezárása
     [HttpPost]
     [Authorize(Roles = "Ugyintezo")]
     [ValidateAntiForgeryToken]
@@ -558,7 +558,7 @@ public class BejelentesekController : Controller
         TempData["Siker"] = "Az ügyet lezártuk.";
         return RedirectToAction(nameof(Reszletek), new { id });
     }
-    // Követő oldal megnyitása kóddal.
+    // Követő oldal
     [HttpGet]
     [AllowAnonymous]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
@@ -570,7 +570,7 @@ public class BejelentesekController : Controller
         return await KovetesKeres(kovetokod);
     }
 
-    // Követés kóddal: csak állapot, határidő és idővonal látszik.
+    // Követés kóddal
     [HttpPost]
     [AllowAnonymous]
     [ValidateAntiForgeryToken]
@@ -614,7 +614,7 @@ public class BejelentesekController : Controller
         return View(eredmeny with { Esemenyek = esemenyek });
     }
 
-    // Lakossági értékelés lezárt ügyre, egyszer.
+    // Lakossági értékelés
     [HttpPost]
     [AllowAnonymous]
     [ValidateAntiForgeryToken]
@@ -669,7 +669,7 @@ public class BejelentesekController : Controller
             kovetettUgy.Hatarido, bejelentes.Ertekeles));
     }
 
-    // Fotó megjelenítése az ügyintézőnek.
+    // Fotó
     [HttpGet]
     [Authorize(Roles = "Ugyintezo")]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
@@ -684,7 +684,7 @@ public class BejelentesekController : Controller
         Response.Headers["X-Content-Type-Options"] = "nosniff";
         return File(foto.Tartalom, foto.TartalomTipus);
     }
-    // Veszélyes jelölés, összevonás, téves és hatáskörön kívüli döntés.
+    // Veszélyes, összevonás, téves, hatáskörön kívüli
     [HttpPost]
     [Authorize(Roles = "Ugyintezo")]
     [ValidateAntiForgeryToken]

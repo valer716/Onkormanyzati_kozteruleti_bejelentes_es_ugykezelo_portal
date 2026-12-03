@@ -1,4 +1,4 @@
 @echo off
-rem Inditas.bat: elindítja az Inditas.ps1 szkriptet.
+rem Portál indítása
 cd /d "%~dp0"
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Inditas.ps1"

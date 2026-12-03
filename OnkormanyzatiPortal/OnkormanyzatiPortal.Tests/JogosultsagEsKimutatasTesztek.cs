@@ -1,4 +1,4 @@
-// JogosultsagEsKimutatasTesztek: a szerepkör szerinti védelmet és a vezetői kimutatást ellenőrzi.
+// Tesztek: jogosultság, vezetői kimutatás
 using System.Reflection;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;

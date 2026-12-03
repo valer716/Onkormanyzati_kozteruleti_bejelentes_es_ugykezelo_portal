@@ -19,7 +19,7 @@
     var legtobb = Model.Teruletek.Count == 0 ? 1 : Model.Teruletek.Max(t => t.Osszes);
     var ma = DateTime.Today;
 
-    // Térképre csak a koordinátával rendelkező nyitott ügyek kerülnek.
+    // Térkép adatai: nyitott ügyek
     var terkepAdat = Model.NyitottUgyek
         .Where(u => u.Szelesseg.HasValue && u.Hosszusag.HasValue)
         .Select(u => new
@@ -468,7 +468,7 @@ else
             jeloloFrissites(lathato);
         }
 
-        // Térkép: a nyitott ügyek jelölői, a szűrők szerint frissül.
+        // Térkép: ügyek jelölői
         if (terkepElem && window.L && L.markerClusterGroup) {
             terkep = L.map(terkepElem, { scrollWheelZoom: false });
 

@@ -1,4 +1,4 @@
-// BejelentesLetrehozasTesztek: a bejelentés beküldését és a fotófeltöltést ellenőrzi.
+// Tesztek: beküldés, fotó
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Controllers;

@@ -1,4 +1,4 @@
-// piszkozat.js: az űrlap mentetlen tartalmát megőrzi a böngészőben.
+// Űrlap piszkozat mentése
 document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("form[data-piszkozat]").forEach(function (urlap) {
         var kulcs = "piszkozat:" + urlap.getAttribute("data-piszkozat");

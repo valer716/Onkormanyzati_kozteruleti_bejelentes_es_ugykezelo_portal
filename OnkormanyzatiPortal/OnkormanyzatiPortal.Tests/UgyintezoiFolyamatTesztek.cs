@@ -1,4 +1,4 @@
-// UgyintezoiFolyamatTesztek: az ellenőrzést, kiosztást, pontosítást, különleges kezelést és a listát ellenőrzi.
+// Tesztek: ügyintézés, lista
 using Microsoft.AspNetCore.Mvc;
 using OnkormanyzatiPortal.Controllers;
 using OnkormanyzatiPortal.Models;
