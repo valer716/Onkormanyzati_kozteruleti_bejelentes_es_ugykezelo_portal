@@ -25,6 +25,11 @@ A térkép és a diagramok könyvtárai a projektben vannak (wwwroot/lib). Csak 
 | Chart.js | oszlop- és kördiagramok | Vezetői kimutatás |
 | Bootstrap, jQuery (a projekttel együtt) | felület, űrlapellenőrzés | minden oldal |
 
+## Felépítés
+
+![felépítés](docs/felepites.svg)
+
+A program az `OnkormanyzatiPortal/OnkormanyzatiPortal` mappában van, a tesztek az `OnkormanyzatiPortal.Tests` mappában. Rövid vázlat arról, mi hol van: [docs/vazlat.md](docs/vazlat.md). A többi leírás: [docs](docs/README.md).
 ## Oldalak
 
 | Oldal | Ki éri el | Mit csinál |
@@ -50,7 +55,7 @@ Indítás: dupla kattintás az `Inditas.bat` fájlra. Az ablak kiírja, mi indul
 
 Tesztek: dupla kattintás a `Tesztek.bat` fájlra, vagy `dotnet test` az `OnkormanyzatiPortal` mappában. A futtatás minden tesztet kiír az eredményével. Futó oldal mellett nem indítható, előbb le kell állítani az oldalt. A tesztek memóriában futó SQLite adatbázist használnak, a valódi adatbázishoz nem nyúlnak. A tesztesetek és az eredményeik: `docs/tesztesetek.md`.
 
-Visual Studióban az `OnkormanyzatiPortal.slnx` megnyitása után F5.
+Visual Studióban (2026 vagy újabb) az `OnkormanyzatiPortal.slnx` megnyitása után F5.
 
 ## Belépés
 
