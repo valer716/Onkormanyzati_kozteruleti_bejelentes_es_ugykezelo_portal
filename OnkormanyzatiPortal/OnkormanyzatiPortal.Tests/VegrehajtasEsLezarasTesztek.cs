@@ -144,4 +144,25 @@ public class VegrehajtasEsLezarasTesztek
         var naplosor = Assert.Single(ellenorzoAdatbazis.BejelentesNaplok.ToList());
         Assert.Equal(BejelentesAllapot.Lezart, naplosor.UjAllapot);
     }
+
+    [Fact(DisplayName = "Végrehajtás: lejárt szűrő, határidő szerinti rendezés")]
+    public async Task Lista_LejartraSzurheto_EsHataridoSzerintRendezheto()
+    {
+        using var kornyezet = new TesztKornyezet();
+        using var adatbazis = kornyezet.UjAdatbazis();
+        TesztKornyezet.VegrehajtoFelvetele(adatbazis, VegrehajtoAzonosito, 1);
+        var ugy = TesztKornyezet.UjBejelentes(adatbazis, BejelentesAllapot.Folyamatban);
+        var regi = TesztKornyezet.UjReszfeladat(adatbazis, ugy.Id, 1);
+        var friss = TesztKornyezet.UjReszfeladat(adatbazis, ugy.Id, 1);
+        regi.Hatarido = DateTime.Today.AddDays(-3);
+        friss.Hatarido = DateTime.Today;
+        adatbazis.SaveChanges();
+        var vezerlo = TesztKornyezet.VezerloBeallitasa(new MunkafeladatokController(adatbazis), VegrehajtoAzonosito);
+
+        var lejart = (List<Reszfeladat>)Assert.IsType<ViewResult>(await vezerlo.Index(null, "lejart")).Model!;
+        var csokkeno = (List<Reszfeladat>)Assert.IsType<ViewResult>(await vezerlo.Index(null, null, "keso")).Model!;
+
+        Assert.Equal(new[] { regi.Id }, lejart.Select(f => f.Id).ToArray());
+        Assert.Equal(new[] { friss.Id, regi.Id }, csokkeno.Select(f => f.Id).ToArray());
+    }
 }

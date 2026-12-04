@@ -13,7 +13,7 @@ public class MunkafeladatokController(ApplicationDbContext db) : Controller
 {
     // Feladatlista
     [HttpGet]
-    public async Task<IActionResult> Index(string? kereses, string? allapot)
+    public async Task<IActionResult> Index(string? kereses, string? allapot, string? rendez = null)
     {
         IQueryable<Reszfeladat> lekerdezes = SajatFeladatok()
             .AsNoTracking()
@@ -32,11 +32,21 @@ public class MunkafeladatokController(ApplicationDbContext db) : Controller
             lekerdezes = lekerdezes.Where(f => !f.Elkeszult);
         else if (allapot == "kesz")
             lekerdezes = lekerdezes.Where(f => f.Elkeszult);
+        else if (allapot == "lejart")
+        {
+            var ma = DateTime.Today;
+            lekerdezes = lekerdezes.Where(f => !f.Elkeszult && f.Hatarido < ma);
+        }
 
-        var feladatok = await lekerdezes
-            .OrderBy(f => f.Elkeszult)
-            .ThenBy(f => f.Hatarido)
-            .ToListAsync();
+        // Rendezés határidő szerint
+        var rendezett = rendez switch
+        {
+            "korai" => lekerdezes.OrderBy(f => f.Hatarido),
+            "keso" => lekerdezes.OrderByDescending(f => f.Hatarido),
+            _ => lekerdezes.OrderBy(f => f.Elkeszult).ThenBy(f => f.Hatarido)
+        };
+
+        var feladatok = await rendezett.ToListAsync();
 
         var ugyAzonositok = feladatok.Select(f => f.BejelentesId).Distinct().ToList();
 

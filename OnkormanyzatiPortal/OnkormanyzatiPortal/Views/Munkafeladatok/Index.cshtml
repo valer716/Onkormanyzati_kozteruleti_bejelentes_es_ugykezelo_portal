@@ -8,6 +8,7 @@
     var kepek = (IReadOnlyDictionary<int, int>)ViewBag.Kepek;
     var ma = DateTime.Today;
     var allapot = Context.Request.Query["allapot"].ToString();
+    var rendez = Context.Request.Query["rendez"].ToString();
 }
 
 <h1>Saját szervezet munkafeladatai</h1>
@@ -33,6 +34,16 @@
             <option value="" selected="@(allapot == "")">Minden feladat</option>
             <option value="nyitott" selected="@(allapot == "nyitott")">Nyitott</option>
             <option value="kesz" selected="@(allapot == "kesz")">Kész</option>
+            <option value="lejart" selected="@(allapot == "lejart")">Lejárt</option>
+        </select>
+    </div>
+
+    <div class="col-sm">
+        <label for="rendez" class="form-label">Rendezés</label>
+        <select id="rendez" name="rendez" class="form-select">
+            <option value="" selected="@(rendez == "")">Nyitottak elöl</option>
+            <option value="korai" selected="@(rendez == "korai")">Határidő: legkorábbi elöl</option>
+            <option value="keso" selected="@(rendez == "keso")">Határidő: legkésőbbi elöl</option>
         </select>
     </div>
 

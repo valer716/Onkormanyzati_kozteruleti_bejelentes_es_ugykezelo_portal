@@ -172,8 +172,10 @@ public class BejelentesekController : Controller
         if (!string.IsNullOrWhiteSpace(kereses))
         {
             var szo = kereses.Trim();
+            // Azonosítóra is: 12 vagy #12
+            int.TryParse(szo.TrimStart('#'), out var azonosito);
             lekerdezes = lekerdezes.Where(b =>
-                b.Cim.Contains(szo) || b.Helyszin.Contains(szo));
+                b.Id == azonosito || b.Cim.Contains(szo) || b.Helyszin.Contains(szo));
         }
 
         if (kategoria is { Length: > 0 })

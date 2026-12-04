@@ -248,4 +248,19 @@ public class UgyintezoiFolyamatTesztek
         var lista = Assert.IsAssignableFrom<List<Bejelentes>>(Assert.IsType<ViewResult>(eredmeny).Model);
         Assert.Equal(lista.OrderByDescending(b => b.Id).Select(b => b.Id), lista.Select(b => b.Id));
     }
+
+    [Fact(DisplayName = "Lista: keresés azonosítóra")]
+    public async Task Lista_AzonositoraKeresheto()
+    {
+        using var kornyezet = new TesztKornyezet();
+        using var adatbazis = kornyezet.UjAdatbazis();
+        TesztKornyezet.UjBejelentes(adatbazis);
+        var keresett = TesztKornyezet.UjBejelentes(adatbazis);
+        var vezerlo = TesztKornyezet.VezerloBeallitasa(new BejelentesekController(adatbazis));
+
+        var eredmeny = await vezerlo.Index("#" + keresett.Id, null, null, null, null);
+
+        var lista = Assert.IsAssignableFrom<List<Bejelentes>>(Assert.IsType<ViewResult>(eredmeny).Model);
+        Assert.Equal(new[] { keresett.Id }, lista.Select(b => b.Id).ToArray());
+    }
 }
