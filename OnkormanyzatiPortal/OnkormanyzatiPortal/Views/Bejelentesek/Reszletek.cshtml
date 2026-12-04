@@ -55,6 +55,9 @@
     <div class="card-body">
         <div id="adatNezet">
             <dl class="row mb-2">
+                <dt class="col-sm-3">Követőkód</dt>
+                <dd class="col-sm-9">@(Model.Kovetokod ?? "Nincs")</dd>
+
                 <dt class="col-sm-3">Kategória</dt>
                 <dd class="col-sm-9">@Html.DisplayFor(m => m.Kategoria)</dd>
 
